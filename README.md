@@ -71,6 +71,16 @@ Run after ingest: `python3 src/validate.py`
 
 ---
 
+## Dashboard
+
+`dashboard/index.html` is a **deliberate, static** view: it reads generated `metrics.js`, surfaces cohort rates and pipeline counts, and stays easy to review in a take-home—no runtime server, no extra build step. That foundation is the right place to anchor accuracy and clarity before layering on presentation.
+
+### Planned Enhancement — Pretext Layer
+
+In a full product pass, I would add a **Pretext-style** experience on top of this shell: dynamic copy with progressive reveals, expandable insight cards, and light motion to walk readers through the story (from definition → cohort split → takeaway). The goal is to turn the report into a **guided narrative** executives actually finish—without sacrificing the rigor of the underlying SQL and validations. The current page is the stable base; Pretext is the planned layer for **interactivity and storytelling** once the metrics contract is locked.
+
+---
+
 ## CEO question — answer
 
 **Metric:** Among users with at least one session, what **percentage rebook** (have a **second** session with `session_started` **within 30 days** of the **first** session’s start)? Split by first-session mentor tier: **Gold** vs **Silver/Bronze**.
