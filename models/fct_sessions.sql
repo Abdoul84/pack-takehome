@@ -1,0 +1,6 @@
+-- Fact table materialized by src/ingest.py (session pairing + imputed ends).
+-- Columns:
+--   session_id, user_id, mentor_id,
+--   session_started, session_ended (TIMESTAMPTZ),
+--   start_event_id, end_event_id (NULL when end time was imputed),
+--   imputed_end (true when no session_ended event matched the start).

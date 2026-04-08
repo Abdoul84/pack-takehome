@@ -1,0 +1,4 @@
+.venv/
+analytics.db
+__pycache__/
+*.pyc

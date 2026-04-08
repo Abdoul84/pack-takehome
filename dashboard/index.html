@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mentor sessions — rebooking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f6f3ed;
+        --ink: #1c1b19;
+        --muted: #5c5854;
+        --line: #d9d4cc;
+        --accent: #2f4f4f;
+        --gold: #8a7039;
+        --silver: #6b6e73;
+        --setup-border: #2f4f4f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "DM Sans", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--ink);
+        background: var(--paper);
+        background-image: linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 4rem;
+      }
+      header h1 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
+        letter-spacing: -0.02em;
+        margin: 0 0 0.35rem;
+      }
+      header p.lead {
+        margin: 0;
+        color: var(--muted);
+        max-width: 52ch;
+      }
+      .meta {
+        margin-top: 1.75rem;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      section {
+        margin-top: 2.5rem;
+      }
+      section h2 {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 500;
+        margin: 0 0 1rem;
+        color: var(--accent);
+      }
+      .setup-panel {
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--setup-border);
+        background: rgba(255, 255, 255, 0.85);
+        padding: 1.25rem 1.35rem;
+        border-radius: 0 4px 4px 0;
+        max-width: 40rem;
+      }
+      .setup-panel h2 {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 1.1rem;
+        margin: 0 0 0.65rem;
+        color: var(--ink);
+      }
+      .setup-panel p {
+        margin: 0.5rem 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .setup-panel p strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .setup-panel code {
+        font-size: 0.92em;
+        background: rgba(47, 79, 79, 0.08);
+        padding: 0.12em 0.35em;
+        border-radius: 3px;
+      }
+      .bars {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        min-height: 2rem;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: 140px 1fr 72px;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      @media (max-width: 520px) {
+        .bar-row {
+          grid-template-columns: 1fr;
+        }
+      }
+      .cohort-label {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .cohort-label.gold {
+        color: var(--gold);
+      }
+      .cohort-label.sb {
+        color: var(--silver);
+      }
+      .track {
+        height: 28px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 2px;
+        position: relative;
+        overflow: hidden;
+      }
+      .fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, var(--accent), #3d6666);
+        border-radius: 1px;
+        transition: width 0.6s ease;
+      }
+      .pct {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        text-align: right;
+      }
+      .empty-note {
+        font-size: 14px;
+        color: var(--muted);
+        font-style: italic;
+        margin: 0;
+        padding: 0.5rem 0;
+      }
+      dl.stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1rem;
+        margin: 0;
+      }
+      dl.stats div {
+        border: 1px solid var(--line);
+        padding: 1rem 1.1rem;
+        background: rgba(255, 255, 255, 0.65);
+        border-radius: 2px;
+      }
+      dl.stats dt {
+        margin: 0;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
+      dl.stats dd {
+        margin: 0.35rem 0 0;
+        font-size: 1.35rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+      .footnote {
+        margin-top: 2rem;
+        font-size: 13px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>30-day rebooking by first-session mentor tier</h1>
+        <p class="lead">
+          Share of users who complete a second session starting within 30 days of their
+          first session. Cohort is the mentor tier on that first session (Gold vs
+          Silver/Bronze).
+        </p>
+        <p class="meta" id="generated"></p>
+      </header>
+
+      <section id="content">
+        <div class="setup-panel" id="setup-panel" hidden>
+          <h2>Dashboard needs generated metrics</h2>
+          <p>
+            <strong>Run <code>python3 src/ingest.py</code> from the project root, then refresh this page.</strong>
+          </p>
+          <p>
+            That creates <code>dashboard/metrics.js</code> (and <code>analytics.db</code>). First time?
+            Use <code>./run_all.sh</code> to create a venv, install dependencies, ingest, and validate in one step.
+          </p>
+        </div>
+
+        <div id="dashboard" hidden>
+          <h2>Rebooking rate</h2>
+          <p class="empty-note" id="empty-cohort" hidden>
+            No cohort rows in this run—check data and <code>analysis/ceo_question.sql</code>. Pipeline totals below still apply.
+          </p>
+          <div class="bars" id="bars"></div>
+          <section style="margin-top: 2rem">
+            <h2>Pipeline</h2>
+            <dl class="stats" id="stats"></dl>
+          </section>
+        </div>
+      </section>
+
+      <p class="footnote">
+        Static view fed by generated metrics. Session facts pair
+        <code>session_started</code> with the next <code>session_ended</code> per user
+        and mentor; missing ends default to +30 minutes.
+      </p>
+    </div>
+
+    <script src="metrics.js" onerror="window.__TAKEHOME_METRICS_FAILED = true"></script>
+    <script>
+      (function () {
+        var setup = document.getElementById("setup-panel");
+        var dash = document.getElementById("dashboard");
+        var bars = document.getElementById("bars");
+        var emptyCohort = document.getElementById("empty-cohort");
+
+        function showSetup() {
+          setup.hidden = false;
+          dash.hidden = true;
+        }
+
+        try {
+          if (window.__TAKEHOME_METRICS_FAILED || typeof window.TAKEHOME_METRICS === "undefined") {
+            showSetup();
+            return;
+          }
+
+          var m = window.TAKEHOME_METRICS;
+          setup.hidden = true;
+          dash.hidden = false;
+
+          document.getElementById("generated").textContent =
+            "Metrics generated (UTC): " + (m.generated_at || "—");
+
+          var cohorts = Array.isArray(m.rebooking_by_cohort) ? m.rebooking_by_cohort : [];
+          if (!cohorts.length) {
+            emptyCohort.hidden = false;
+          } else {
+            emptyCohort.hidden = true;
+            cohorts.forEach(function (row) {
+              var pct = Number(row.rebooking_rate_pct);
+              if (isNaN(pct)) pct = 0;
+              var label = row.cohort || "";
+              var rowEl = document.createElement("div");
+              rowEl.className = "bar-row";
+              var lab = document.createElement("div");
+              lab.className =
+                "cohort-label " +
+                (label.indexOf("Gold") === 0 && label.indexOf("Bronze") < 0 ? "gold" : "sb");
+              lab.textContent = label;
+              var track = document.createElement("div");
+              track.className = "track";
+              var fill = document.createElement("div");
+              fill.className = "fill";
+              fill.style.width = Math.min(100, pct) + "%";
+              track.appendChild(fill);
+              var num = document.createElement("div");
+              num.className = "pct";
+              num.textContent = pct.toFixed(1).replace(/\.0$/, "") + "%";
+              rowEl.appendChild(lab);
+              rowEl.appendChild(track);
+              rowEl.appendChild(num);
+              bars.appendChild(rowEl);
+            });
+          }
+
+          var stats = document.getElementById("stats");
+          var t = m.totals || {};
+          [
+            ["Sessions modeled", t.session_count],
+            ["Imputed session ends", t.imputed_end_count],
+          ].forEach(function (pair) {
+            var d = document.createElement("div");
+            var dt = document.createElement("dt");
+            dt.textContent = pair[0];
+            var dd = document.createElement("dd");
+            dd.textContent = pair[1] != null ? pair[1] : "—";
+            d.appendChild(dt);
+            d.appendChild(dd);
+            stats.appendChild(d);
+          });
+        } catch (e) {
+          showSetup();
+        }
+      })();
+    </script>
+  </body>
+</html>
